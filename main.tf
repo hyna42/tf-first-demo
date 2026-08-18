@@ -46,14 +46,9 @@ resource "libvirt_domain" "vm" {
         source = { network = { network = "default" } }
       }
     ]
-  }
+  } 
 }
 
-output "vm_name" {
-  value = libvirt_domain.vm.name
-}
-
-
-output "disk_name" {
-  value = libvirt_volume.disk.name
+resource "libvirt_network" "network" {
+  name = "vm-network"
 }
