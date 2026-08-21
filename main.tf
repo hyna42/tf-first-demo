@@ -50,5 +50,24 @@ resource "libvirt_domain" "vm" {
 }
 
 resource "libvirt_network" "network" {
-  name = "vm-network"
+  count = 2
+  name = "vm-network-${count.index}"
+
+  lifecycle {
+    prevent_destroy = true
+  }
+}
+
+
+resource "libvirt_pool" "pool" {
+  for_each = (var.environments)
+  name = "vm-pools-${each.key}"
+  type = "dir"
+  target = {
+    path = "/var/lib/libvirt/images/poo-test/${each.key}"
+  }
+
+   lifecycle {
+    create_before_destroy = true
+  }
 }
