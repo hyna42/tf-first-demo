@@ -54,7 +54,7 @@ resource "libvirt_network" "network" {
   name = "vm-network-${count.index}"
 
   lifecycle {
-    prevent_destroy = true
+    prevent_destroy = false
   }
 }
 
